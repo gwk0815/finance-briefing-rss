@@ -22,10 +22,14 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install edge-tts
-        run: pip install edge-tts
+      - name: Install ffmpeg and edge-tts (fallback)
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install edge-tts
 
       - name: Generate MP3 and update feed.xml
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
           if [ ! -f script.txt ] || [ ! -f pending_episode.json ]; then
             echo "Missing script.txt or pending_episode.json, skipping."
@@ -34,7 +38,7 @@ jobs:
           DATE=$(python3 -c 'import json; print(json.load(open("pending_episode.json"))["date"])')
           TITLE=$(python3 -c 'import json; print(json.load(open("pending_episode.json"))["title"])')
           DESC=$(python3 -c 'import json; print(json.load(open("pending_episode.json"))["description"])')
-          VOICE=$(python3 -c 'import json; print(json.load(open("pending_episode.json")).get("voice", "de-DE-SeraphinaMultilingualNeural"))')
+          VOICE=$(python3 -c 'import json; print(json.load(open("pending_episode.json")).get("voice", "Kore"))')
           RATE=$(python3 -c 'import json; print(json.load(open("pending_episode.json")).get("rate", "+0%"))')
           MAX_EPS=$(python3 -c 'import json; print(json.load(open("pending_episode.json")).get("max_episodes", 12))')
           python3 build_episode.py \
