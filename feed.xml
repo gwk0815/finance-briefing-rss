@@ -3,10 +3,14 @@
   <channel>
     <title>Wochenend-Finanzbriefing</title>
     <link>https://gwk0815.github.io/finance-briefing-rss</link>
-    <description>Automatisierte Audio-Zusammenfassung der Wochenend-Folgen von Alles auf Aktien, Deffner &amp; Zschäpitz, Handelsblatt, Jan Beckers und Philipp Klöckner.</description>
+    <description>15-minütiges Wochenend-Finanzbriefing: Marktrückblick, Alles auf Aktien, Deffner &amp; Zschäpitz, Handelsblatt, Jan Beckers, Philipp Klöckner, Aktien im Fokus und Wochenausblick.</description>
     <language>de-de</language>
     <itunes:author>Personal Assistant</itunes:author>
     <itunes:explicit>false</itunes:explicit>
+    <itunes:image href="https://gwk0815.github.io/finance-briefing-rss/cover.png" />
+    <itunes:category text="Business">
+      <itunes:category text="Investing" />
+    </itunes:category>
     <item>
       <title>Wochenend-Finanzbriefing (19.12.2026)</title>
       <description>Trial-Zusammenfassung: Alles auf Aktien (Podcast-Allstars 2026 &amp; Zins-Wende/Biotech), Deffner &amp; Zschäpitz Spezialfolge (Starship &amp; KI).</description>
