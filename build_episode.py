@@ -19,8 +19,9 @@ MAX_EPISODES = 12
 
 
 def generate_mp3(text: str, out_path: Path, voice: str = VOICE, rate: str = RATE) -> int:
+    import shutil
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    edge_tts = "/home/antigravity/.local/bin/edge-tts"
+    edge_tts = shutil.which("edge-tts") or "/home/antigravity/.local/bin/edge-tts"
     cmd = [
         edge_tts,
         "--voice",

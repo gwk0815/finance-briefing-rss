@@ -1,0 +1,61 @@
+name: Build Podcast Episode
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "script.txt"
+      - "pending_episode.json"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install edge-tts
+        run: pip install edge-tts
+
+      - name: Generate MP3 and update feed.xml
+        run: |
+          if [ ! -f script.txt ] || [ ! -f pending_episode.json ]; then
+            echo "Missing script.txt or pending_episode.json, skipping."
+            exit 0
+          fi
+          DATE=$(python3 -c 'import json; print(json.load(open("pending_episode.json"))["date"])')
+          TITLE=$(python3 -c 'import json; print(json.load(open("pending_episode.json"))["title"])')
+          DESC=$(python3 -c 'import json; print(json.load(open("pending_episode.json"))["description"])')
+          VOICE=$(python3 -c 'import json; print(json.load(open("pending_episode.json")).get("voice", "de-DE-KatjaNeural"))')
+          RATE=$(python3 -c 'import json; print(json.load(open("pending_episode.json")).get("rate", "+0%"))')
+          MAX_EPS=$(python3 -c 'import json; print(json.load(open("pending_episode.json")).get("max_episodes", 12))')
+          python3 build_episode.py \
+            --date "$DATE" \
+            --title "$TITLE" \
+            --description "$DESC" \
+            --text-file "script.txt" \
+            --voice "$VOICE" \
+            --rate "$RATE" \
+            --max-episodes "$MAX_EPS"
+          rm -f script.txt pending_episode.json
+
+      - name: Commit and push updated feed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add episodes/ episodes.json feed.xml
+          git add -u
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git commit -m "Publish podcast episode [skip ci]"
+          git push origin main
