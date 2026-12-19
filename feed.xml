@@ -3,7 +3,7 @@
   <channel>
     <title>Wochenend-Finanzbriefing</title>
     <link>https://gwk0815.github.io/finance-briefing-rss</link>
-    <description>15-minütiges Wochenend-Finanzbriefing: Marktrückblick, Alles auf Aktien, Deffner &amp; Zschäpitz, Handelsblatt, Jan Beckers, Philipp Klöckner, Aktien im Fokus und Wochenausblick.</description>
+    <description>Kompaktes Wochenend-Finanzbriefing ohne Umschweife: DLF-Nachrichtenlage, Marktüberblick, wichtigste Trends &amp; Investment-Ideen, Aktien im Fokus und Wochenausblick.</description>
     <language>de-de</language>
     <itunes:author>Personal Assistant</itunes:author>
     <itunes:explicit>false</itunes:explicit>
@@ -13,10 +13,10 @@
     </itunes:category>
     <item>
       <title>Wochenend-Finanzbriefing (19.12.2026)</title>
-      <description>Kurzüberblick zur Nachrichtenlage, Wochenend-Marktrückblick (DAX, S&amp;P 500, Nasdaq, EUR/USD, Gold, Bitcoin), EZB-Zinswende und Sparer-Strategie, KI-Umbruch und Halbleiter-Finanzierung, Biotech als Anti-KI-Trend, Einzelaktien und ETFs im Fokus sowie der Wochenausblick für die Weihnachtswoche.</description>
-      <pubDate>Sat, 19 Dec 2026 21:47:18 +0000</pubDate>
+      <description>Aktuelle Nachrichtenlage (AfD-Prüfverfahren, Trumps Veto-Niederlage, Frankreich-Proteste, EEG 2027), Wochenend-Marktüberblick (DAX, S&amp;P 500, Nasdaq, EUR/USD, Gold, Bitcoin), Notenbank-Triple und Sparer-Strategie, KI-Finanzierung, Biotech als Anti-KI-Trend, Einzelaktien und ETFs im Fokus (u. a. Anthropic, Nvidia, Micron, Nike, Regeneron, Vertex, MTU) sowie der Ausblick auf die verkürzte Weihnachtswoche mit US-PCE-Inflation.</description>
+      <pubDate>Sat, 19 Dec 2026 22:15:36 +0000</pubDate>
       <guid isPermaLink="false">finance-briefing-2026-12-19</guid>
-      <enclosure url="https://gwk0815.github.io/finance-briefing-rss/episodes/2026-12-19.mp3" length="7249536" type="audio/mpeg" />
+      <enclosure url="https://gwk0815.github.io/finance-briefing-rss/episodes/2026-12-19.mp3" length="12238028" type="audio/mpeg" />
     </item>
   </channel>
 </rss>
