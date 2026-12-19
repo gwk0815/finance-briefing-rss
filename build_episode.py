@@ -13,7 +13,7 @@ COVER_URL = f"{BASE_URL}/cover.png"
 EPISODES_DIR = Path("episodes")
 META_FILE = Path("episodes.json")
 FEED_FILE = Path("feed.xml")
-VOICE = "de-DE-KatjaNeural"
+VOICE = "de-DE-SeraphinaMultilingualNeural"
 RATE = "+0%"
 MAX_EPISODES = 12
 

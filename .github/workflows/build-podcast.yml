@@ -34,7 +34,7 @@ jobs:
           DATE=$(python3 -c 'import json; print(json.load(open("pending_episode.json"))["date"])')
           TITLE=$(python3 -c 'import json; print(json.load(open("pending_episode.json"))["title"])')
           DESC=$(python3 -c 'import json; print(json.load(open("pending_episode.json"))["description"])')
-          VOICE=$(python3 -c 'import json; print(json.load(open("pending_episode.json")).get("voice", "de-DE-KatjaNeural"))')
+          VOICE=$(python3 -c 'import json; print(json.load(open("pending_episode.json")).get("voice", "de-DE-SeraphinaMultilingualNeural"))')
           RATE=$(python3 -c 'import json; print(json.load(open("pending_episode.json")).get("rate", "+0%"))')
           MAX_EPS=$(python3 -c 'import json; print(json.load(open("pending_episode.json")).get("max_episodes", 12))')
           python3 build_episode.py \
